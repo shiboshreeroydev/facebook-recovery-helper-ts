@@ -12,9 +12,10 @@ It then saves a step-by-step checklist so repeated attempts don't lock
 the account further.
 
 > **Not a hacking tool.** No brute force, no OTP bypass, no password
-> guessing. It never asks for your password or OTP and submits nothing
-> to Facebook. Only Meta can restore an account after verifying you.
-> Not affiliated with Meta/Facebook.
+> guessing. It never asks for your password or OTP, makes no network
+> requests, and submits nothing to Facebook. Only Meta can restore an
+> account after verifying you. Anyone charging money to "recover" your
+> account is running a scam. Not affiliated with Meta/Facebook.
 
 ## Quick start
 
@@ -29,81 +30,85 @@ node src/recover.ts --demo
 node src/recover.ts --self-test  # 16/16 tests
 ```
 
----
+To compile TypeScript instead: `npm install`, then `npm run build`
+(output: `dist/recover.js`).
 
-## Bangla guide
+## What it does
 
-Real-world official-route helper. **Eta hack/brute-force/OTP-bypass script na** —
-emon script legit vabe account ferot dite pare na, sudhu Meta identity verify
-kore account ferot dite pare. Keu taka niye "recover kore dibo" bolle seta scam.
-
-## Eta ja kore
-
-1. Jiggasha kore tomar kache ki ache: email access / SIM / login device / NID.
-2. Situation onujayi sothik official Meta route choose kore:
-   - Kothao login ache → sekhan theke password change + secure
+1. Asks what you still have: email access, SIM, a logged-in device,
+   backup/recovery codes, emergency/trusted contact, government ID.
+2. Picks the correct official Meta route for your situation:
+   - Still logged in somewhere → change password and secure it from there
    - Hacked → `facebook.com/hacked`
-   - Email access → email code
-   - SIM access → SMS code (BD number-er 3 format sajiye dey)
-   - Email/SIM nai, NID ache → `facebook.com/login/identify` →
-     **"No longer have access to these?"** → notun email → identity verification
-   - ID naam mile na → SIM replacement / email provider recovery age
-3. Official page browser-e khulte pare (tomar permission niye).
-4. `recovery-plan.md` checklist save kore — jate bar bar try kore account
-   aro lock na hoy.
+   - Email access → email code reset
+   - SIM access → SMS code reset (builds the 3 Bangladeshi number
+     formats: `+8801...`, `01...`, `8801...`)
+   - Password + backup code → login without the SIM
+   - Lost SIM registered to your own national ID → SIM replacement first
+   - No email/SIM, ID available → `facebook.com/login/identify` →
+     **"No longer have access to these?"** → new email → identity
+     verification
+   - ID name does not match the profile → SIM replacement or email
+     provider recovery first
+3. Opens the official page in your browser (only with your permission).
+4. Saves a `recovery-plan.md` checklist (phone/email masked) so you don't
+   repeat attempts and lock the account further.
 
-Password/OTP chaay na, kono network request pathay na, Facebook-e kichu
-submit kore na.
+## Lost SIM, no email, no emergency contact (v1.1)
 
-## Chalano (Windows)
+Run `node src/recover.ts --lost-sim` — Lost SIM Emergency Mode:
 
-Node.js 22.6+ / 24 lagbe (nodejs.org theke LTS). Tarpor:
+- **SIM registered to your own national ID:** get a same-number SIM
+  replacement from your operator's customer care with fingerprint
+  verification, then use the SMS code route. Faster than identity review.
+- **Password + backup/recovery code saved:** log in without the SIM.
+- **SIM in someone else's name or unknown, no email/emergency/backup,
+  ID name doesn't match:** the tool tells you the truth — Facebook's old
+  trusted/emergency contact feature no longer exists, so friends can't
+  unlock your account with codes. Remaining options: check the SIM
+  registration with your operator using your ID, recover the old email
+  through its provider, find an old device that is still logged in, or
+  use identity verification if your ID matches. If none of these apply,
+  the account may not be recoverable — only Meta can restore it.
+- **Recycled number warning:** a number left inactive for a long time may
+  be reissued to someone else, so SMS codes would go to a stranger. Don't
+  keep sending codes; use the "No longer have access to these?" route.
 
-- `run.bat` double-click, **ba**
-- Terminal-e: `node src/recover.ts`
+After recovery, run `node src/recover.ts --emergency-kit` to build a
+checklist — authenticator 2FA, printed recovery codes, updated
+email/phone — so a lost SIM never locks you out again.
 
-Demo dekhte: `node src/recover.ts --demo`
-Test: `node src/recover.ts --self-test`
+## Example case: no SIM, ID available
 
-## SIM hariye gele, email/emergency na thakle (v1.1)
-
-`node src/recover.ts --lost-sim` — Lost SIM Emergency Mode:
-
-- **SIM nijer NID-te registered thakle:** operator customer care theke
-  fingerprint diye ek-i number-er SIM replacement age — tarpor SMS code
-  route. Identity review-r cheye fast.
-- **Password + backup/recovery code thakle:** SIM charai login.
-- **SIM onner naam-e / jana nai, email/emergency/backup kichui nai,
-  ID naam-o mile na:** script sotti kotha bole dey — Facebook-er purono
-  trusted/emergency contact feature ekhon ar nai, bondhu diye code ene
-  account khola jay na. Baki option: operator-e NID diye registration
-  check, purono email ferot, purono device-e login khonja, ID mille
-  identity verification. Kichui na mille account ferot nao paoya jete pare.
-- **Recycled number sabdhan:** number onek din bondho thakle operator
-  onno kauke diye dite pare — tokhon SMS code onno manusher kache jabe.
-  Code bar bar pathio na, "No longer have access to these?" route nao.
-
-Account ferot paoyar por `node src/recover.ts --emergency-kit` chaliye
-checklist banao: authenticator 2FA, recovery code print, email/phone
-update — jate SIM abar hariye geleo lock na hao.
-
-TypeScript compile korte chaile: `npm install` tarpor `npm run build`
-(output `dist/recover.js`).
-
-## Tomar case (SIM nai, NID ache)
-
-1. Chrome-er normal window-e je account login ache seta **logout koro na**.
-   **Incognito window** (Ctrl+Shift+N) kholo — porichito device/network thekei.
-2. `facebook.com/login/identify` → purono number/username diye account khujo.
-3. Code-er option ele **"No longer have access to these?"** choose koro.
-4. New contact: emon email dao jeta kokhono Facebook-e use hoy ni.
-5. Meta chaile sudhu facebook.com/meta.com page-e NID upload / video selfie.
-6. Submit kore wait koro, bar bar submit koro na.
-7. SIM tomar NID diye registered thakle operator customer care theke SIM
-   replacement nile SMS route-o khule jabe — onek somoy eta fast.
+1. If another account is signed in in your browser, do not log it out.
+   Open an **incognito/private window** (Ctrl+Shift+N), ideally on a
+   device and network you used for the account before.
+2. Go to `facebook.com/login/identify` and find the account with the old
+   phone number, email, or username.
+3. When offered a code, choose **"No longer have access to these?"**
+   (sometimes labelled "Forgot account?" or "Recover").
+4. Give a new contact email that has never been used on any Facebook
+   account.
+5. If Meta asks you to confirm your identity, upload your ID or record a
+   video selfie **only** on facebook.com / meta.com pages.
+6. Submit once and wait — repeated submissions slow the review down.
+7. If the SIM was registered to your national ID, a SIM replacement from
+   your operator also reopens the SMS route, which is often faster.
 
 ## Safety
 
-- OTP/password/NID-r chobi kono manush ba "recovery service" ke dio na.
-- "Too many attempts" ele 24 ghonta wait koro.
-- Account ferot pele sathe sathe: new password + 2FA + email/phone update.
+- Never give your OTP, password, or ID photo to any person, page, or
+  "recovery service". Upload ID only on facebook.com/meta.com.
+- If you see "too many attempts", wait 24 hours before trying again.
+- Don't use a VPN to keep changing location while recovering.
+- As soon as you get back in: new password + two-factor authentication
+  (authenticator app) + updated email and phone number.
+
+## Poster
+
+Regenerate the README poster with `python3 docs/make_poster.py`
+(requires Pillow).
+
+---
+
+Built by Qodora Software Solution Service Ltd.
