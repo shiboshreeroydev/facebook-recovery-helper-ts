@@ -103,12 +103,3 @@ email/phone — so a lost SIM never locks you out again.
 - Don't use a VPN to keep changing location while recovering.
 - As soon as you get back in: new password + two-factor authentication
   (authenticator app) + updated email and phone number.
-
-## Poster
-
-Regenerate the README poster with `python3 docs/make_poster.py`
-(requires Pillow).
-
----
-
-Built by Qodora Software Solution Service Ltd.
