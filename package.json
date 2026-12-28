@@ -1,0 +1,22 @@
+{
+  "description": "Official-route Facebook old account recovery helper (TypeScript). No hacking, no OTP bypass.",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22.6"
+  },
+  "name": "facebook-recovery-helper-ts",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "demo": "node src/recover.ts --demo",
+    "start": "node src/recover.ts",
+    "test": "node src/recover.ts --self-test",
+    "lost-sim": "node src/recover.ts --lost-sim",
+    "emergency-kit": "node src/recover.ts --emergency-kit"
+  },
+  "type": "module",
+  "version": "1.1.0"
+}
